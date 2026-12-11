@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /Horizon/admin.html
+
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://jahnviaghera.github.io/Horizon/sitemap.xml

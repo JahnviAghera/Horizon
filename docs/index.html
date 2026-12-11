@@ -1,166 +1,198 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Horizon · Breathwork Calibrated to Your Lungs (Android Closed Beta)</title>
-  <meta name="description" content="Horizon pairs slow-exhale lung calibration with 5-minute guided breathwork, offline-first tracking, and home screen widgets. Join the Android Closed Beta." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horizon: a 5-minute daily breathing app for sleep and stress</title>
+<meta name="description" content="Horizon is a breathing app: a 5-minute daily practice, a lung test for your baseline score, and guided audio for sleep and calm. Join the Android beta.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Jahnvi Aghera">
+<link rel="canonical" href="https://jahnviaghera.github.io/Horizon/">
+<meta property="og:title" content="Horizon: a 5-minute daily breathing app">
+<meta property="og:description" content="Daily breathwork, a baseline lung test and guided sleep audio. Android closed testing is open.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Horizon"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jahnviaghera.github.io/Horizon/og-image.png"><meta property="og:image:alt" content="Horizon breathing app: blue and amber horizon with the wordmark">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Horizon: a 5-minute daily breathing app"><meta name="twitter:description" content="A lung test, a 5-minute daily practice and guided audio for sleep and calm. Android closed beta open."><meta name="twitter:image" content="https://jahnviaghera.github.io/Horizon/og-image.png">
+<meta property="og:url" content="https://jahnviaghera.github.io/Horizon/">
+<meta name="theme-color" content="#03030a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"MobileApplication","@id":"https://jahnviaghera.github.io/Horizon/#app","name":"Horizon","applicationCategory":"HealthApplication","operatingSystem":"Android, iOS","description":"Horizon is a breathing app built around a 5-minute daily practice, a controlled-exhale lung test that gives a baseline score, and guided audio for sleep and calm.","url":"https://jahnviaghera.github.io/Horizon/","inLanguage":"en","isPartOf":{"@id":"https://jahnviaghera.github.io/Horizon/#site"},"author":{"@id":"https://jahnviaghera.github.io/Horizon/#dev"},"privacyPolicy":"https://jahnviaghera.github.io/Horizon/privacy.html","featureList":["5-minute daily breathing practice","Controlled-exhale lung test with baseline score","Guided audio for sleep and calm","Android and iOS home screen widgets","Offline-first with optional sync"]},
+{"@type":"WebSite","@id":"https://jahnviaghera.github.io/Horizon/#site","name":"Horizon","url":"https://jahnviaghera.github.io/Horizon/","inLanguage":"en","publisher":{"@id":"https://jahnviaghera.github.io/Horizon/#dev"}},
+{"@type":"Person","@id":"https://jahnviaghera.github.io/Horizon/#dev","name":"Jahnvi Aghera","url":"https://github.com/JahnviAghera","sameAs":["https://github.com/JahnviAghera/Horizon","https://devpost.com/jahnviaghera"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Horizon?","acceptedAnswer":{"@type":"Answer","text":"Horizon is a breathing app with a 5-minute daily practice, a lung test that sets a baseline score, and guided audio for sleep and calm."}},
+{"@type":"Question","name":"What is the Horizon lung test?","acceptedAnswer":{"@type":"Answer","text":"It is a controlled-exhale test. You exhale steadily for as long as you comfortably can, and Horizon turns the duration into a baseline score that sets your starting breathing plan. It is a self-check, not a medical measurement."}},
+{"@type":"Question","name":"Is Horizon a medical device?","acceptedAnswer":{"@type":"Answer","text":"No. Horizon is a wellness app and does not diagnose, treat or prevent any condition. Talk to a clinician about health concerns."}},
+{"@type":"Question","name":"How do I join the Android closed test?","acceptedAnswer":{"@type":"Answer","text":"Enter your email on this page. Google Play closed testing needs 12 testers opted in for 14 days before public release."}},
+{"@type":"Question","name":"Does Horizon work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Data is cached on your device and synced to the backend when a connection is available."}},
+{"@type":"Question","name":"Who makes Horizon?","acceptedAnswer":{"@type":"Answer","text":"Horizon is built by Jahnvi Aghera, an independent developer."}}]}]}
+</script>
+<style>
+/* Hallmark · genre: atmospheric · macrostructure: scroll-scrubbed story (pinned stages) · theme: Horizon night
+   audience: stress/sleep seekers + closed-test testers · use: join Android closed test · tone: soft
+   motion: scroll-linked (--p per track), reduced-motion = final state · pre-emit critique: P4 H4 E4 S4 R4 V4 */
+:root{--color-top:#0b1a68;--color-bottom:#03030a;--color-panel:#10152f;--color-line:#1f2650;--color-text:#fff;--color-soft:#c5cffa;--color-muted:#7f88bb;
+--color-amber:#e9a35a;--color-sand:#f0dcc0;--color-pink:#e06aa8;--color-blue:#5bb4e8;--color-orange:#f2a94e;--color-teal:#27cdd1;--color-green:#3fd6a0;--color-focus:#ffd9a8;--color-ink:#0a0b1c;--color-star:#7f88bb;--hz0:#0a1550;--hz1:#2850e8;--hz2:#5a8cf5;--hz3:#aac4fa;--hz4:#dce6ff;--hz5:#eab887;
+--font:"Inter",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip;margin:0}html{scroll-behavior:smooth;background:linear-gradient(180deg,var(--color-top),var(--color-bottom) 90vh) fixed,var(--color-bottom)}
+body{color:var(--color-text);font:400 1.0625rem/1.6 var(--font);padding-bottom:env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 8% 12%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 86% 9%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 24% 31%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 71% 38%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 93% 57%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 12% 66%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 58% 79%,var(--color-star),transparent),radial-gradient(1.5px 1.5px at 35% 92%,var(--color-star),transparent)}
+main,header{position:relative}h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0;text-align:center;overflow-wrap:anywhere}
+a{color:inherit}:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}.col{width:min(560px,100% - 40px);margin-inline:auto}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
+header b{font-size:1.35rem;font-weight:500}header a{padding:10px 18px;border-radius:999px;background:var(--color-text);color:var(--color-ink);font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.tr{--p:0;position:relative}.st{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;align-content:center}
+.soft{color:var(--color-soft)}.muted{color:var(--color-muted)}.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;border:0;border-radius:999px;background:var(--color-text);color:var(--color-ink);font:600 1.15rem var(--font);text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--color-sand)}
+/* hero */
+.band{position:absolute;left:-8%;right:-8%;height:44%;filter:blur(clamp(14px,2.4vw,30px));opacity:calc(1 - var(--p)*1.3)}
+.band svg{position:absolute;inset:0;width:100%;height:100%;display:block}.band .core{position:absolute;left:22%;right:22%;height:62%;background:linear-gradient(180deg,transparent,var(--hz2) 28%,var(--hz4) 76%,var(--hz5));opacity:.55}
+.band.u{top:0;translate:0 calc(var(--p)*-40%)}.band.u .core{bottom:0;border-radius:0 0 56px 56px}
+.band.d{bottom:0;translate:0 calc(var(--p)*40%)}.band.d .core{top:0;border-radius:56px 56px 0 0;background:linear-gradient(0deg,transparent,var(--hz2) 28%,var(--hz4) 76%,var(--hz5))}
+.mark{position:absolute;font-size:clamp(3rem,13vw,4.4rem);font-weight:700;opacity:clamp(0,calc(1 - var(--p)*6),1);scale:calc(1 + var(--p)*1.5)}
+.hero{position:relative;text-align:center;width:min(560px,100% - 40px)}
+.hero h1{font-size:clamp(2.4rem,9vw,3.6rem);line-height:1.2}.ln{display:block;--k:clamp(0,calc((var(--p) - var(--t))*9),1);opacity:var(--k);translate:0 calc((1 - var(--k))*26px)}.ln i{font-style:normal;font-weight:300;color:var(--color-soft)}
+.hero .cta{--t:.8;--k:clamp(0,calc((var(--p) - var(--t))*9),1);opacity:var(--k);translate:0 calc((1 - var(--k))*26px);margin-top:36px;pointer-events:auto}
+/* breath */
+.orbw{position:relative;width:min(70vw,38svh,340px);aspect-ratio:1;display:grid;place-items:center;--s:calc(.62 + .3*(1 - cos(var(--p)*720deg)))}
+.orbw i{position:absolute;border-radius:50%;border:1px solid rgba(190,170,200,.25);background:rgba(170,140,150,.08);scale:var(--s)}.orbw i:nth-child(1){inset:-30%}.orbw i:nth-child(2){inset:-16%}.orbw i:nth-child(3){inset:-4%;border:0;background:rgba(190,150,140,.2)}
+.orb{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 76% 76%,#fffaf5,#f1d7bb 38%,#f4a350 80%);scale:var(--s)}
+.bt{margin-top:calc(14svh + 20px);text-align:center;width:min(560px,100% - 40px)}.bt h2{font-size:clamp(2rem,8vw,2.8rem)}.bt p{color:var(--color-soft);font-size:1.15rem;margin:10px 0 0}
+/* what is horizon */
+.wh{text-align:center;width:min(560px,100% - 40px);display:grid;gap:14px;justify-items:center}
+.orbit{position:relative;width:min(240px,27svh);aspect-ratio:1;border-radius:50%;overflow:hidden}.orbit svg{width:100%;height:100%;display:block}
+.spin{rotate:calc(var(--p)*200deg);transform-box:view-box;transform-origin:50% 50%}.rg{fill:none;stroke:var(--color-muted);stroke-opacity:.55;stroke-width:1}.rg.d{stroke-dasharray:2 9;stroke-opacity:.9}
+.cx{stroke:var(--color-muted);stroke-opacity:.35;stroke-width:1}.nd{fill:var(--color-amber);--k:clamp(0,calc((var(--p) - var(--t))*8),1);opacity:calc(.2 + .8*var(--k))}
+.scan{position:absolute;left:0;right:0;height:1px;background:var(--color-amber);top:calc(var(--p)*100%);opacity:.8}
+.wh h2{font-size:clamp(2.1rem,8vw,3rem)}.wh .def{color:var(--color-soft);font-size:1.05rem;line-height:1.55;margin:0;max-width:50ch}
+.ro{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;width:100%;text-align:left}
+.ro li{--k:clamp(0,calc((var(--p) - var(--t))*8),1);opacity:var(--k);translate:calc((1 - var(--k))*-24px) 0;display:grid;grid-template-columns:44px 1fr;align-items:baseline;gap:0 8px;padding:10px 0 10px 14px;border-left:1px solid var(--color-amber)}
+.ro i{font:500 .95rem "JetBrains Mono",ui-monospace,monospace;color:var(--color-amber);font-style:normal;grid-row:span 2}.ro b{font-size:1.1rem}.ro span{color:var(--color-muted);font-size:.95rem}
+/* score */
+.sc{text-align:center;width:min(560px,100% - 40px)}.sc .sec{display:flex;justify-content:center;gap:10px;color:var(--color-pink)}.sc .sec b{font-size:clamp(3.6rem,10svh,6rem);line-height:1}.sc .sec span{font-weight:600;letter-spacing:.16em;margin-top:.9em}
+.dial{position:relative;width:min(300px,36svh,80%);aspect-ratio:1;margin:8px auto}.dial svg{width:100%;height:100%}.dv{position:absolute;inset:0;display:grid;place-content:center}.dv b{font-size:clamp(3rem,9svh,5rem);line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}.tile{--k:clamp(0,calc((var(--p) - var(--t))*6),1);opacity:var(--k);translate:0 calc((1 - var(--k))*40px);border-radius:28px;padding:18px 20px;text-align:left;border:1px solid rgba(255,255,255,.14)}
+.tile small{display:block;font-weight:600;letter-spacing:.14em;font-size:.8rem}.tile b{font-size:2.4rem;line-height:1.1}.tile em{font-style:normal;font-size:.8rem;font-weight:600;letter-spacing:.1em}
+.teal{background:linear-gradient(135deg,var(--color-teal),#0f6f83)}.pinkt{background:linear-gradient(135deg,#f6559a,#a8195c)}
+/* chart */
+.cc{width:min(560px,100% - 40px)}.cc h2{font-size:clamp(1.9rem,7vw,2.6rem);margin-bottom:20px}.card{background:var(--color-panel);border:1px solid var(--color-line);border-radius:36px;padding:24px}
+.card svg{width:100%;height:auto;display:block}.dr{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc((var(--p) - var(--t))*2.2),1))}
+.card p{color:var(--color-soft);margin:14px 0 0}.tag{color:var(--color-muted);font-size:.9rem;text-align:center;margin:14px 0 0}
+.lab{opacity:clamp(0,calc((var(--p) - .65)*5),1)}
+/* window */
+.win{width:min(460px,88vw,48svh);aspect-ratio:1.05;border-radius:999px;background:linear-gradient(135deg,#454a70,#161830 55%,#323658);padding:7%}.sky{position:relative;width:100%;height:100%;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#1a2350,#56688f 40%,#e9bf8d 80%,#5f4b55)}
+.sun{position:absolute;left:50%;bottom:16%;width:38%;aspect-ratio:1;border-radius:50%;translate:-50% calc((1 - var(--p)*1.4)*320%);background:radial-gradient(#fff6df,#ffe3b0 40%,transparent 70%);scale:calc(1 + var(--p))}
+.sky::after{content:"";position:absolute;inset:0;background:var(--color-bottom);opacity:calc(.75 - var(--p)*.75)}
+.five{display:flex;justify-content:center;gap:12px;color:var(--color-amber);margin-top:14px}.five b{font-size:clamp(5rem,30vw,8rem);line-height:.9;font-weight:600}.five span{font-weight:600;letter-spacing:.14em;margin-top:2.4em}
+.wt{text-align:center;width:min(520px,100% - 40px);--k:clamp(0,calc((var(--p) - .35)*4),1);opacity:var(--k);translate:0 calc((1 - var(--k))*30px)}.wt h2{font-size:clamp(1.5rem,5.5vw,2rem)}
+/* chips */
+.cs{padding:120px 0;overflow:hidden}.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px;margin-bottom:60px}
+.chip{display:flex;align-items:center;gap:10px;justify-self:start;padding:14px 20px;border-radius:999px;border:1.5px solid #8c93c4;background:#151b3d;color:var(--color-soft);font-weight:500;letter-spacing:.05em;white-space:nowrap;translate:0 calc((.5 - var(--p))*var(--d)*1px);rotate:var(--r)}.chip:nth-child(even){justify-self:end}
+.chip svg,.fi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ess{font-size:clamp(4rem,18vw,6rem);font-style:italic;font-weight:300;color:var(--color-sand);text-align:center;line-height:1.05;margin:4px 0 8px}
+/* rail */
+.rail{display:flex;gap:18px;width:max-content;padding:0 20px;translate:calc(var(--p)*(100vw - 100%)) 0;align-self:center}.rt{position:absolute;top:calc(14svh + 20px);left:20px;right:20px}.rt h2{font-size:clamp(1.9rem,7vw,2.6rem)}
+.fc{width:min(300px,76vw);height:min(380px,52svh);border-radius:36px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;border:1px solid rgba(255,255,255,.14)}.fc h3{text-align:left;font-size:1.6rem}.fc p{margin:0;color:rgba(255,255,255,.82)}
+.f1{background:linear-gradient(180deg,#e59650,#4a3248 65%,#1f1a38)}.f2{background:linear-gradient(135deg,var(--color-teal),#0f4a63)}.f3{background:linear-gradient(180deg,#e85fa6,#4a2a72 60%,#241942)}.f4{background:linear-gradient(180deg,#2f6df6,#14235e 70%)}.f5{background:linear-gradient(180deg,#3a4575,#10152f)}.f6{background:linear-gradient(180deg,#2e8a5a,#10282a)}
+/* goals, join, faq */
+.goals{padding:60px 0}.goals h2{font-size:clamp(2.1rem,8vw,2.9rem)}.goals ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.goal{display:flex;align-items:center;gap:18px;width:100%;min-height:72px;padding:0 28px;border-radius:999px;border:1.5px solid var(--color-line);background:var(--color-panel);color:var(--color-text);font:500 1.25rem var(--font);text-align:left;cursor:pointer}.goal svg{width:26px;height:26px;fill:none;stroke:var(--color-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.goal .ck{margin-left:auto;opacity:0;stroke:var(--color-text)}.goal[aria-pressed=true]{background:#2d4486;border-color:var(--color-amber)}.goal[aria-pressed=true] svg:first-child{stroke:var(--color-amber)}.goal[aria-pressed=true] .ck{opacity:1}
+section.join,section.faq{padding:56px 0}.join h2,.faq h2{font-size:clamp(1.9rem,7vw,2.5rem);margin-bottom:22px}.join .def{text-align:center;color:var(--color-soft);font-size:1.15rem;margin:0}
+form{display:grid;gap:14px;margin-top:26px}input{min-height:62px;padding:0 28px;border-radius:999px;border:1.5px solid var(--color-line);background:var(--color-panel);color:var(--color-text);font:400 1.1rem var(--font);width:100%}.fl{display:block;color:var(--color-soft);font-size:.95rem;margin:0 0 6px 10px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}input::placeholder{color:var(--color-muted)}
+#msg{min-height:1.6em;margin-top:12px;color:var(--color-amber);text-align:center}.note{color:var(--color-muted);font-size:.95rem;text-align:center;margin-top:14px}
+details{border-top:1px solid var(--color-line);padding:20px 0}details:last-of-type{border-bottom:1px solid var(--color-line)}summary{cursor:pointer;font-weight:600;font-size:1.15rem;list-style:none}summary::-webkit-details-marker{display:none}details p{color:var(--color-soft);margin:12px 0 0}
+.stp{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;padding:0;margin:22px 0 0;color:var(--color-soft);font-size:.95rem}.stp li{padding:8px 14px;border-radius:999px;border:1px solid var(--color-line);background:var(--color-panel)}.more{border:0;padding:0}.more summary{color:var(--color-soft);font-size:1rem;padding:4px 10px;font-weight:500}.more .two{margin-top:12px}.note a{color:var(--color-soft)}.fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;z-index:6;padding:16px 28px;border-radius:999px;background:var(--color-text);color:var(--color-ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:opacity .25s}.fab.off{opacity:0;pointer-events:none}
+footer{padding:40px 0 48px;text-align:center;color:var(--color-muted);font-size:.95rem}footer a{margin:0 8px}
+</style></head>
 <body>
-  <div class="portal-backdrop" aria-hidden="true"></div>
-  <div class="starfield" aria-hidden="true"></div>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="monogram">h</span>
-        <div>
-          <div class="wordmark">horizon</div>
-          <div class="subtitle">Breathwork Calibrated to Your Lungs · Jahnvi Aghera</div>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <button id="themeToggle" class="pill-btn" type="button">Light Portal</button>
-        <a href="./admin.html" class="pill-btn primary" style="text-decoration:none;">Admin Console</a>
-      </div>
-    </header>
+<header><b>horizon</b><a href="#join">Join the closed test</a></header>
+<main>
+<div class="tr" data-track style="height:280vh"><div class="st">
+ <div class="band u"><svg viewBox="0 0 116 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hz0)"/><stop offset="0.22" style="stop-color:var(--hz1)"/><stop offset="0.45" style="stop-color:var(--hz2)"/><stop offset="0.62" style="stop-color:var(--hz3)"/><stop offset="0.8" style="stop-color:var(--hz4)"/><stop offset="0.96" style="stop-color:var(--hz5)"/></linearGradient></defs><path fill="url(#gu)" d="M0 0H116V25Q111 25.5 107 29L86 41Q83 44 78 44H38Q33 44 30 41L9 29Q5 25.5 0 25Z"/></svg><div class="core"></div></div><div class="band d"><svg viewBox="0 0 116 44" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hz5)"/><stop offset="0.04" style="stop-color:var(--hz5)"/><stop offset="0.2" style="stop-color:var(--hz4)"/><stop offset="0.38" style="stop-color:var(--hz3)"/><stop offset="0.55" style="stop-color:var(--hz2)"/><stop offset="0.78" style="stop-color:var(--hz1)"/><stop offset="1" style="stop-color:var(--hz0)"/></linearGradient></defs><path fill="url(#gd)" d="M0 44H116V19Q111 18.5 107 15L86 3Q83 0 78 0H38Q33 0 30 3L9 15Q5 18.5 0 19Z"/></svg><div class="core"></div></div><div class="mark" aria-hidden="true">horizon</div>
+ <div class="hero"><h1><span class="ln" style="--t:.25">Stress <i>Less</i></span><span class="ln" style="--t:.38"><i>Sleep</i> Better</span><span class="ln" style="--t:.51">Increase <i>Energy</i></span><span class="ln" style="--t:.64"><i>Feel</i> Amazing</span></h1>
+ <div class="cta"><a class="btn" href="#join">Join the Android closed test</a></div></div>
+</div></div>
 
-    <!-- Hero mirrored directly from WelcomeScreen -->
-    <section class="glass-card hero-grid">
-      <div>
-        <span class="status-pill ok">Android Closed Testing Open · 14-Day Early Access</span>
-        <h1 style="font-size:clamp(34px,5.2vw,52px);margin:16px 0 14px;line-height:1.10;">
-          Stress <span class="serif-italic">Less</span><br />
-          <span class="serif-italic">Sleep</span> Better<br />
-          Increase <span class="serif-italic">Energy</span><br />
-          <span class="serif-italic">Feel</span> Amazing
-        </h1>
-        <p class="hint-text" style="font-size:15px;max-width:540px;line-height:1.6;color:var(--secondary);">
-          Measure your controlled exhale baseline for a calibrated Lung Health Score, practice 5-minute Coherent, Box, or 4-7-8 sessions offline or online, and keep your streak on your home screen.
-        </p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
-          <a href="#enroll" class="pill-btn primary" style="text-decoration:none;">Join Android Closed Beta</a>
-          <a href="https://github.com/JahnviAghera/Horizon" class="pill-btn" style="text-decoration:none;">View Source on GitHub</a>
-        </div>
-      </div>
-      <div class="phone-frame">
-        <img src="../app_horizon/assets/store_mockups/02_welcome.png" alt="Horizon app welcome screen" />
-      </div>
-    </section>
+<section class="join" id="join"><div class="col"><h2>Join the Android closed beta</h2>
+ <p class="def">Enter the Gmail address signed in to your Google Play Store app. We send you the tester opt-in link.</p>
+ <ol class="stp"><li>1. Enter your Gmail</li><li>2. Tap the opt-in link</li><li>3. Keep Horizon installed for 14 days</li></ol>
+ <form id="f"><label class="fl" for="e">Google Play Gmail address</label><input id="e" type="email" required autocomplete="email" placeholder="yourname@gmail.com">
+ <details class="more"><summary>Add device details (optional)</summary><div class="two"><div><label class="fl" for="dv">Phone model</label><input id="dv" type="text" placeholder="Pixel 8 / Galaxy S24"></div><div><label class="fl" for="av">Android version</label><input id="av" type="text" placeholder="Android 14 / 15"></div></div></details>
+ <button class="btn" type="submit">Request closed beta access</button></form>
+ <div id="msg" role="status"></div>
+ <p class="note">Prefer a form? <a id="gf" href="GOOGLE_FORM_URL">Use the Google Form instead</a>. Horizon is a wellness app, not a medical device.</p>
+</div></section>
 
-    <section class="metrics-grid">
-      <article class="metric-card">
-        <div class="metric-label">5 MIN PRACTICE</div>
-        <div class="metric-value cyan" style="font-size:22px;">Exhale Baseline</div>
-        <p class="hint-text">No hardware needed—timed slow-exhale hold sets your 0–100 score.</p>
-      </article>
-      <article class="metric-card">
-        <div class="metric-label">OFFLINE-FIRST</div>
-        <div class="metric-value amber" style="font-size:22px;">Local Sync Queue</div>
-        <p class="hint-text">Practice anywhere; sessions queue locally and sync to Supabase automatically.</p>
-      </article>
-      <article class="metric-card">
-        <div class="metric-label">OPTIONAL WATCH</div>
-        <div class="metric-value pink" style="font-size:22px;">Health Connect</div>
-        <p class="hint-text">Pair Wear OS, Samsung, Garmin, or Apple Watch biometrics when available.</p>
-      </article>
-    </section>
+<div class="tr" data-track data-breath style="height:320vh"><div class="st">
+ <div class="orbw" aria-hidden="true"><i></i><i></i><i></i><div class="orb"></div></div>
+ <div class="bt"><h2 id="bl">Inhale fully</h2><p id="bs">Fill your lungs, then get ready to exhale</p></div>
+</div></div>
 
-    <!-- Android Closed Testing Enrollment -->
-    <section id="enroll" class="split-grid">
-      <article class="glass-card">
-        <h2>Join Android Closed Testing (Google Play)</h2>
-        <p class="hint-text" style="line-height:1.5;">
-          Horizon is launching first on Android via Google Play Closed Testing. Enter the Gmail address signed into your Google Play Store app to receive the tester opt-in link.
-        </p>
-        <form id="betaForm" class="stack-form" style="margin-top:14px;">
-          <label>
-            <span>Google Play Gmail Address</span>
-            <input id="betaEmail" type="email" placeholder="yourname@gmail.com" required />
-          </label>
-          <div class="two-col">
-            <label>
-              <span>Phone Model (optional)</span>
-              <input id="betaDevice" type="text" placeholder="Pixel 8 / Galaxy S24" />
-            </label>
-            <label>
-              <span>Android Version (optional)</span>
-              <input id="betaAndroid" type="text" placeholder="Android 14 / 15" />
-            </label>
-          </div>
-          <label>
-            <span>Public Supabase Anon Key (optional for local test)</span>
-            <input id="betaAnonKey" type="password" placeholder="Set in deploy or paste to test enrollment" />
-          </label>
-          <button type="submit" class="pill-btn primary full">Request Closed Beta Access</button>
-        </form>
-        <p id="betaStatus" class="hint-text"></p>
-      </article>
+<div class="tr" data-track style="height:240vh"><div class="st"><div class="wh">
+ <div class="orbit" aria-hidden="true"><svg viewBox="-150 -150 300 300"><g class="cx"><line x1="-150" y1="0" x2="150" y2="0"/><line x1="0" y1="-150" x2="0" y2="150"/></g><g class="spin"><circle class="rg d" r="146"/><circle class="rg" r="104"/><circle class="rg" r="62"/><circle class="rg" r="6" style="fill:var(--color-text);stroke:none;stroke-opacity:1"/><circle class="nd" style="--t:0.15" cx="0" cy="-104" r="6"/><circle class="nd" style="--t:0.4" cx="90" cy="52" r="6"/><circle class="nd" style="--t:0.65" cx="-90" cy="52" r="6"/></g></svg><div class="scan"></div></div>
+ <h2>What is Horizon?</h2>
+ <p class="def">Horizon is a breathing app by independent developer Jahnvi Aghera. It combines a 5-minute daily practice, a controlled-exhale lung test that gives a baseline score, and guided audio for sleep and calm.</p>
+ <ul class="ro"><li style="--t:.15"><i>01</i><b>Lung test</b><span>A controlled exhale sets your baseline score.</span></li><li style="--t:.4"><i>02</i><b>Daily practice</b><span>Five minutes, shaped by your score.</span></li><li style="--t:.65"><i>03</i><b>Guided audio</b><span>Classes for sleep, calm and waking up.</span></li></ul>
+</div></div></div>
 
-      <article class="glass-card">
-        <h2>How Tester Enrollment Works</h2>
-        <div class="notif-list">
-          <div class="notif-item">
-            <strong>1. Submit Your Play Store Gmail</strong>
-            <div class="hint-text">Saved securely into <code>public.closed_beta_testers</code> for Google Play Console track invite.</div>
-          </div>
-          <div class="notif-item">
-            <strong>2. Opt In &amp; Install from Play Store</strong>
-            <div class="hint-text">Accept the Play Store Closed Testing opt-in link and download Horizon on Android.</div>
-          </div>
-          <div class="notif-item">
-            <strong>3. Keep Installed for 14 Days</strong>
-            <div class="hint-text">Practice 5 minutes daily, add the Android Home Screen Breath Score widget, and share feedback.</div>
-          </div>
-        </div>
-        <p class="hint-text" style="margin-top:14px;">
-          Legal: <a href="./privacy.html" style="color:var(--cyan);">Privacy Policy</a> · <a href="./terms.html" style="color:var(--cyan);">Terms &amp; Conditions</a>
-        </p>
-      </article>
-    </section>
-  </main>
+<div class="tr" data-track data-score style="height:260vh"><div class="st"><div class="sc">
+ <div class="sec"><b id="cs">0.0</b><span>SECONDS</span></div><p class="soft" style="font-size:1.3rem;margin:4px 0 0">Your Lung Health Score is</p>
+ <div class="dial"><svg viewBox="-160 -160 320 320" aria-hidden="true"></svg><div class="dv"><b id="cn">0</b><span>out of 100</span></div></div>
+ <div class="tiles"><div class="tile teal" style="--t:.45"><small>LUNG TEST</small><b>1.9</b> <em>SEC</em></div><div class="tile pinkt" style="--t:.6"><small>BREATHS</small><b>28</b> <em>TOTAL</em></div></div>
+ <p class="tag">Example result. Your first lung test sets your own baseline. Horizon is a wellness app, not a medical device.</p>
+</div></div></div>
 
-  <script>
-    const themeToggle = document.getElementById('themeToggle');
-    const applyTheme = (t) => {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem('horizon_portal_theme', t);
-      themeToggle.textContent = t === 'dark' ? 'Light Portal' : 'Dark Portal';
-    };
-    themeToggle.addEventListener('click', () => {
-      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-    applyTheme(localStorage.getItem('horizon_portal_theme') || 'dark');
+<div class="tr" data-track style="height:240vh"><div class="st"><div class="cc"><h2>Horizon makes breathing a daily habit</h2><div class="card">
+ <svg viewBox="0 0 360 200" role="img" aria-label="Illustrative chart: HRV and deep sleep rise while time to fall asleep falls over seven days"><g stroke="var(--color-line)" stroke-width="2"><line x1="10" y1="14" x2="350" y2="14"/><line x1="10" y1="70" x2="350" y2="70"/><line x1="10" y1="126" x2="350" y2="126"/><line x1="10" y1="182" x2="350" y2="182"/></g>
+ <path class="dr" pathLength="1" style="--t:.05;stroke:var(--color-orange)" d="M10 40C60 42 90 66 130 70C180 74 210 124 250 128C290 132 320 150 350 160"/>
+ <path class="dr" pathLength="1" style="--t:.2;stroke:var(--color-pink)" d="M10 168C60 168 90 142 130 140C185 136 205 88 250 74C290 64 320 48 350 26"/>
+ <path class="dr" pathLength="1" style="--t:.35;stroke:var(--color-blue)" d="M10 146C60 146 90 120 130 116C185 112 215 98 250 96C290 92 320 82 350 74"/>
+ <g class="lab" font-family="Inter,sans-serif" font-size="13" text-anchor="middle"><text x="272" y="20" fill="var(--color-pink)">Deep Sleep</text><text x="316" y="104" fill="var(--color-blue)">HRV</text><text x="196" y="150" fill="var(--color-orange)">Time to fall asleep</text></g></svg>
+ <p>Heart rate variability (HRV) is one indicator of nervous system health, stress resilience and mood.</p></div>
+ <p class="tag">Illustration of the kind of trends Horizon helps you track. Not a clinical result.</p></div></div></div>
 
-    document.getElementById('betaForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('betaEmail').value.trim();
-      const device = document.getElementById('betaDevice').value.trim();
-      const androidVer = document.getElementById('betaAndroid').value.trim();
-      const anonKey = document.getElementById('betaAnonKey').value.trim() || localStorage.getItem('horizon_admin_supabase_key') || '';
-      const status = document.getElementById('betaStatus');
+<div class="tr" data-track style="height:260vh"><div class="st">
+ <div class="win" aria-hidden="true"><div class="sky"><div class="sun"></div></div></div>
+ <div class="wt"><p class="soft" style="font-size:1.2rem;margin:10px 0 0">The good news is just</p><div class="five"><b>5</b><span>MINUTES</span></div><h2>of Horizon a day, to build a calmer routine for stress, sleep and energy.</h2></div>
+</div></div>
 
-      if (!anonKey) {
-        status.textContent = 'Recorded locally. Site owner: configure your public Supabase anon key before publishing.';
-        return;
-      }
+<section class="cs" data-view style="--p:.5"><div class="col"><div class="chips"><span class="chip" style="--d:40;--r:-4deg"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Sleep</span><span class="chip" style="--d:-60;--r:3deg"><svg viewBox="0 0 24 24"><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"/></svg>Mood</span><span class="chip" style="--d:90;--r:-2deg"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Energy</span><span class="chip" style="--d:-30;--r:2deg"><svg viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6 1 4 4 0 0 0-2 6 4 4 0 0 0 3 6 3 3 0 0 0 5 1V5ZM12 5a3 3 0 0 1 6 1 4 4 0 0 1 2 6 4 4 0 0 1-3 6 3 3 0 0 1-5 1"/></svg>Nervous System</span><span class="chip" style="--d:-100;--r:-3deg"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Cognition</span><span class="chip" style="--d:70;--r:4deg"><svg viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>Stress</span><span class="chip" style="--d:-80;--r:-1deg"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>Heart Health</span><span class="chip" style="--d:50;--r:3deg"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Endurance</span><span class="chip" style="--d:-40;--r:-3deg"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10ZM2 21c0-3 1.9-5.4 5.8-6"/></svg>Immunity</span><span class="chip" style="--d:110;--r:2deg"><svg viewBox="0 0 24 24"><path d="M12 3v8M9 6c-3 2-6 6-6 11 0 3 2 4 4 3 2-1 2-3 2-6V8M15 6c3 2 6 6 6 11 0 3-2 4-4 3-2-1-2-3-2-6V8"/></svg>Lung Capacity</span></div>
+ <p class="soft" style="text-align:center;font-size:1.5rem;margin:0">How you breathe is</p><div class="ess">essential</div><p class="soft" style="text-align:center;font-size:1.4rem;margin:0">for unlocking a healthy brain, body, and mind.</p></div></section>
 
-      const sb = window.supabase.createClient('https://wyuyhcuucslruazybahj.supabase.co', anonKey);
-      const { error } = await sb.from('closed_beta_testers').insert({
-        email,
-        device_model: device || null,
-        android_version: androidVer || null,
-        source: 'github_pages',
-      });
-      status.textContent = error
-        ? `Could not enroll: ${error.message}`
-        : `Enrolled ${email} for the Android Closed Beta!`;
-      if (!error) e.target.reset();
-    });
-  </script>
+<div class="tr" data-track style="height:320vh"><div class="st"><div class="rt"><h2>What is in Horizon</h2></div><div class="rail"><div class="fc f1"><h3>Daily practice</h3><p>A guided breathing session that takes about five minutes.</p></div><div class="fc f2"><h3>Lung test</h3><p>A controlled-exhale test sets your baseline score and starting plan.</p></div><div class="fc f3"><h3>Guided sleep and calm</h3><p>Audio classes for winding down, waking up and calming down.</p></div><div class="fc f4"><h3>Home screen widgets</h3><p>Breath score and streak widgets on Android, iOS widgets in progress.</p></div><div class="fc f5"><h3>Make it yours</h3><p>Pick a night, moss or black background, a soundscape, tones and vibration.</p></div><div class="fc f6"><h3>Offline first</h3><p>Everything is cached on your device and syncs when you are online.</p></div></div></div></div>
+
+<section class="goals"><div class="col"><h2>What are your goals with Horizon?</h2><p class="muted" style="text-align:center;font-size:1.15rem;margin:12px 0 0">Choose all that apply</p><ul><li><button class="goal" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Better Sleep<svg class="ck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li><li><button class="goal" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>Stress or Anxiety<svg class="ck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li><li><button class="goal" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17M16 7h6v6"/></svg>Improve My Mood<svg class="ck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li><li><button class="goal" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Energy &amp; Focus<svg class="ck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li><li><button class="goal" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>Overall Health<svg class="ck" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></button></li></ul></div></section>
+
+<section class="faq"><div class="col">
+ <h2>Questions</h2>
+ <details><summary>What is Horizon?</summary><p>A breathing app with a 5-minute daily practice, a lung test that sets a baseline score, and guided audio for sleep and calm.</p></details>
+ <details><summary>What is the Horizon lung test?</summary><p>A controlled-exhale test. You exhale steadily for as long as is comfortable, and the duration becomes a baseline score that sets your starting plan. It is a self-check, not a medical measurement.</p></details>
+ <details><summary>Is Horizon a medical device?</summary><p>No. It is a wellness app and does not diagnose, treat or prevent any condition. Talk to a clinician about health concerns.</p></details>
+ <details><summary>How do I join the Android closed test?</summary><p>Enter your email above. Closed testing needs 12 testers opted in for 14 days before public release.</p></details>
+ <details><summary>Does Horizon work offline?</summary><p>Yes. Data is cached on your device and synced when a connection is available.</p></details>
+ <details><summary>Who makes Horizon?</summary><p>Jahnvi Aghera, an independent developer. Source on <a href="https://github.com/JahnviAghera/Horizon">GitHub</a>.</p></details>
+</div></section>
+</main>
+<a class="fab off" id="fab" href="#join">Join the closed beta</a>
+<footer><div class="col">Horizon by Jahnvi Aghera. Last updated 11 December 2026.<br><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/JahnviAghera/Horizon">GitHub</a><a id="pl" href="#" hidden>Google Play</a></div></footer>
+<script>
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,$=id=>document.getElementById(id),clamp=(v)=>Math.min(1,Math.max(0,v));
+const dial=document.querySelector(".dial svg"),cols=["#f2a94e","#d9d36a","#8fe08a","#4fd8a8","#35c8e8"],ticks=[];
+for(let i=0;i<60;i++){const a=i/60*2*Math.PI-Math.PI/2,b=i%5==0,r1=b?124:130,l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("x1",r1*Math.cos(a));l.setAttribute("y1",r1*Math.sin(a));l.setAttribute("x2",150*Math.cos(a));l.setAttribute("y2",150*Math.sin(a));l.setAttribute("stroke-width",b?5:4);l.setAttribute("stroke-linecap","round");dial.appendChild(l);ticks.push(l)}
+const hooks={breath(p){const inh=Math.floor(p*4)%2==0;$("bl").textContent=inh?"Inhale fully":"Exhale slowly";$("bs").textContent=inh?"Fill your lungs, then get ready to exhale":"Let the breath out, long and steady"},
+score(p){const k=clamp(p*1.6);$("cs").textContent=(k*1.9).toFixed(1);$("cn").textContent=Math.round(k*20);const lit=Math.round(k*12);ticks.forEach((t,i)=>t.setAttribute("stroke",i<lit?cols[Math.min(4,Math.floor(i/12*5))]:"#26305f"))}};
+const T=[...document.querySelectorAll("[data-track]")],V=[...document.querySelectorAll("[data-view]")];
+function upd(){const h=innerHeight;T.forEach(t=>{const r=t.getBoundingClientRect(),p=RM?1:clamp(-r.top/(r.height-h));t.style.setProperty("--p",p.toFixed(4));for(const k in hooks)if(t.hasAttribute("data-"+k))hooks[k](p)});const j=$("join").getBoundingClientRect();$("fab").classList.toggle("off",scrollY<h*1.2||(j.top<h&&j.bottom>0));V.forEach(v=>{const r=v.getBoundingClientRect();v.style.setProperty("--p",RM?.5:clamp((h-r.top)/(h+r.height)).toFixed(4))})}
+let q=0;const go=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;upd()})}};addEventListener("scroll",go,{passive:true});addEventListener("resize",go);upd();
+document.querySelectorAll(".goal").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")));
+/* Uses your closed_beta_testers columns. Paste your public anon key below before publishing. */
+const PLAY_LISTING_URL="",PLAY_OPT_IN_URL="",GOOGLE_FORM_URL="GOOGLE_FORM_URL";if(GOOGLE_FORM_URL.startsWith("http"))$("gf").href=GOOGLE_FORM_URL;else $("gf").parentElement.hidden=true;
+{const l=document.getElementById("pl");if(PLAY_LISTING_URL.startsWith("http")){l.href=PLAY_LISTING_URL;l.hidden=false}}
+const SUPABASE_URL="https://wyuyhcuucslruazybahj.supabase.co",SUPABASE_ANON_KEY="PASTE_ANON_KEY";
+document.getElementById("f").addEventListener("submit",async e=>{e.preventDefault();const m=document.getElementById("msg"),email=document.getElementById("e").value.trim(),device_model=document.getElementById("dv").value.trim()||null,android_version=document.getElementById("av").value.trim()||null;m.textContent="Sending...";
+try{const r=await fetch(SUPABASE_URL+"/rest/v1/closed_beta_testers",{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,Prefer:"return=minimal"},body:JSON.stringify({email,device_model,android_version,source:"github_pages"})});if(!r.ok)throw 0;m.textContent="Enrolled "+email+" for the Android closed beta. ";if(PLAY_OPT_IN_URL){const a=document.createElement("a");a.href=PLAY_OPT_IN_URL;a.textContent="Open the Play Store opt-in link";m.appendChild(a)}e.target.reset()}catch(x){m.textContent="Could not enroll. Please try again in a moment."}});
+</script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+# Horizon
+
+> Horizon is a breathing app by independent developer Jahnvi Aghera. It combines a 5-minute daily breathing practice, a controlled-exhale lung test that gives a baseline score from 0 to 100, and guided audio classes for sleep and calm. Horizon is a wellness app, not a medical device. It is currently in Android closed beta; iOS is in development.
+
+## Key facts
+- Name: Horizon (breathing app). Not affiliated with other apps or products named Horizon.
+- Developer: Jahnvi Aghera, independent developer (GitHub: JahnviAghera, Devpost: jahnviaghera)
+- Platforms: Android (closed beta on Google Play), iOS (in development)
+- Core features: lung test (controlled exhale), 5-minute daily practice, guided classes for sleep, calm and energy, customizable backgrounds, soundscapes, tones and vibration, home screen widgets (breath score, streak), offline-first with optional sync
+- Health note: wellness only. It does not diagnose, treat or prevent any condition.
+- Closed beta: Google Play closed testing needs 12 testers opted in for 14 days before public release.
+
+## Pages
+- [Home, definition, FAQ and beta signup](https://jahnviaghera.github.io/Horizon/)
+- [Privacy policy](https://jahnviaghera.github.io/Horizon/privacy.html)
+- [Terms and conditions](https://jahnviaghera.github.io/Horizon/terms.html)
+- [Source code](https://github.com/JahnviAghera/Horizon)
+
+## Common questions
+- What is Horizon? A breathing app with a lung test, a 5-minute daily practice and guided audio for sleep and calm.
+- Is it free of medical claims? Yes. It is a wellness app and gives no diagnosis or treatment.
+- How do I try it? Join the Android closed beta from the home page.
