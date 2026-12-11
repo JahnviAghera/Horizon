@@ -1,7 +1,7 @@
 # Horizon (`app_horizon`) — Architecture & Research Documentation
 
 ## 1. Architecture Overview
-Horizon is an offline-first Flutter breathwork application (`lib/main.dart`) paired with a Supabase Postgres backend (`supabase/migrations/0001..0005`), native Android AppWidgets / Health Connect bridge, native iOS WidgetKit / HealthKit bridge, and a static GitHub Pages landing & admin portal (`docs/`).
+Horizon is an offline-first Flutter breathwork application (`lib/main.dart`) paired with a Supabase Postgres backend (`supabase/migrations/0001..0005`), native Android AppWidgets / Health Connect bridge, native iOS WidgetKit / HealthKit bridge, and a static GitHub Pages landing & admin portal (`https://jahnviaghera.github.io/Horizon/`).
 
 ### Key Modules
 - **Theme & Custom Icons:** `lib/widgets/horizon_background.dart`, `lib/widgets/horizon_lucide_icons.dart` (24×24 viewBox, `2.0px` stroke, round caps/joins).

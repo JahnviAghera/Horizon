@@ -1,6 +1,11 @@
 # Horizon — Developer & AI Handoff Guide
 
 **Owner / Developer:** Jahnvi Aghera (`AGHERA JAHNVI` on Google Play · `jahnviaghera` on Devpost)  
+**GitHub Repository:** `https://github.com/JahnviAghera/Horizon`  
+**Live GitHub Pages Site:** `https://jahnviaghera.github.io/Horizon/`  
+- **Admin Console:** `https://jahnviaghera.github.io/Horizon/admin.html`  
+- **Play Store Privacy Policy:** `https://jahnviaghera.github.io/Horizon/privacy.html`  
+- **Play Store Terms & Conditions:** `https://jahnviaghera.github.io/Horizon/terms.html`  
 **Workspace:** `/Users/jignahiteshaghera/Downloads/Horizon/app_horizon`  
 **Supabase Project Ref:** `wyuyhcuucslruazybahj` (`https://wyuyhcuucslruazybahj.supabase.co`)
 

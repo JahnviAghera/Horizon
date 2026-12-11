@@ -25,8 +25,9 @@
 ## 3. Launch Roadmap: Android Closed Testing First
 1. **Week 1–2 (Play Store Closed Testing Gate):**
    - Upload signed `.aab` (`flutter build appbundle --release`) to **Play Console → Closed testing**.
-   - Publish `docs/index.html` on GitHub Pages so 12–20 early testers submit their Play Store Gmail into `public.closed_beta_testers`.
-   - Maintain 12+ opted-in testers for 14 continuous days while monitoring adherence & crash-free stability in `docs/admin.html`.
+   - Publish `https://jahnviaghera.github.io/Horizon/` (from `docs/index.html`) so 12–20 early testers submit their Play Store Gmail into `public.closed_beta_testers`.
+   - Submit `https://jahnviaghera.github.io/Horizon/privacy.html` and `https://jahnviaghera.github.io/Horizon/terms.html` in Google Play Console App Content / Store Listing.
+   - Maintain 12+ opted-in testers for 14 continuous days while monitoring adherence & crash-free stability in `https://jahnviaghera.github.io/Horizon/admin.html`.
 2. **Week 3 (Production & Portfolio Launch):**
    - Apply for Google Play Production access (`AGHERA JAHNVI` developer account).
    - Share case study on Devpost (`jahnviaghera`), LinkedIn, and Product Hunt highlighting offline-first Supabase + custom Lucide vector system + native Android AppWidgets.

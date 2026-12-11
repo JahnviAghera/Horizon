@@ -7,19 +7,20 @@
   <meta name="description" content="Horizon pairs slow-exhale lung calibration with 5-minute guided breathwork, offline-first tracking, and home screen widgets. Join the Android Closed Beta." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div class="portal-backdrop" aria-hidden="true"></div>
+  <div class="starfield" aria-hidden="true"></div>
   <main class="shell">
     <header class="topbar">
       <div class="brand">
         <span class="monogram">h</span>
         <div>
           <div class="wordmark">horizon</div>
-          <div class="subtitle">Breathwork Calibrated to Your Lungs · Built by Jahnvi Aghera</div>
+          <div class="subtitle">Breathwork Calibrated to Your Lungs · Jahnvi Aghera</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -28,36 +29,49 @@
       </div>
     </header>
 
-    <!-- Hero -->
-    <section class="glass-card">
-      <span class="status-pill ok">Android Closed Testing Open · 14-Day Early Access Cohort</span>
-      <h1 style="font-size:clamp(28px,5vw,44px);margin:14px 0 10px;letter-spacing:-0.03em;line-height:1.12;">
-        Stress less. Sleep deeper.<br />Train your exhale in 5 minutes a day.
-      </h1>
-      <p class="hint-text" style="font-size:15px;max-width:680px;line-height:1.55;">
-        Horizon measures your controlled exhale baseline to compute a personal Lung Health Score, adapts daily Coherent, Box, and 4-7-8 breathing sessions, and works seamlessly with or without internet.
-      </p>
-      <div class="metrics-grid" style="margin-top:20px;">
-        <article class="metric-card">
-          <div class="metric-label">CALIBRATION</div>
-          <div class="metric-value cyan" style="font-size:22px;">Exhale Baseline</div>
-          <p class="hint-text">No hardware required—timed slow-exhale hold sets your 0–100 score.</p>
-        </article>
-        <article class="metric-card">
-          <div class="metric-label">OFFLINE-FIRST</div>
-          <div class="metric-value amber" style="font-size:22px;">Local Sync Queue</div>
-          <p class="hint-text">Practice anywhere; sessions sync to Supabase Postgres automatically.</p>
-        </article>
-        <article class="metric-card">
-          <div class="metric-label">OPTIONAL WATCH</div>
-          <div class="metric-value pink" style="font-size:22px;">Health Connect</div>
-          <p class="hint-text">Pair Wear OS, Samsung, Garmin, or Apple Watch metrics when available.</p>
-        </article>
+    <!-- Hero mirrored directly from WelcomeScreen -->
+    <section class="glass-card hero-grid">
+      <div>
+        <span class="status-pill ok">Android Closed Testing Open · 14-Day Early Access</span>
+        <h1 style="font-size:clamp(34px,5.2vw,52px);margin:16px 0 14px;line-height:1.10;">
+          Stress <span class="serif-italic">Less</span><br />
+          <span class="serif-italic">Sleep</span> Better<br />
+          Increase <span class="serif-italic">Energy</span><br />
+          <span class="serif-italic">Feel</span> Amazing
+        </h1>
+        <p class="hint-text" style="font-size:15px;max-width:540px;line-height:1.6;color:var(--secondary);">
+          Measure your controlled exhale baseline for a calibrated Lung Health Score, practice 5-minute Coherent, Box, or 4-7-8 sessions offline or online, and keep your streak on your home screen.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+          <a href="#enroll" class="pill-btn primary" style="text-decoration:none;">Join Android Closed Beta</a>
+          <a href="https://github.com/JahnviAghera/Horizon" class="pill-btn" style="text-decoration:none;">View Source on GitHub</a>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <img src="../app_horizon/assets/store_mockups/02_welcome.png" alt="Horizon app welcome screen" />
       </div>
     </section>
 
-    <!-- Android Closed Testing Enrollment (12 Testers / 14 Days Play Store Requirement) -->
-    <section class="split-grid">
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <div class="metric-label">5 MIN PRACTICE</div>
+        <div class="metric-value cyan" style="font-size:22px;">Exhale Baseline</div>
+        <p class="hint-text">No hardware needed—timed slow-exhale hold sets your 0–100 score.</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">OFFLINE-FIRST</div>
+        <div class="metric-value amber" style="font-size:22px;">Local Sync Queue</div>
+        <p class="hint-text">Practice anywhere; sessions queue locally and sync to Supabase automatically.</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">OPTIONAL WATCH</div>
+        <div class="metric-value pink" style="font-size:22px;">Health Connect</div>
+        <p class="hint-text">Pair Wear OS, Samsung, Garmin, or Apple Watch biometrics when available.</p>
+      </article>
+    </section>
+
+    <!-- Android Closed Testing Enrollment -->
+    <section id="enroll" class="split-grid">
       <article class="glass-card">
         <h2>Join Android Closed Testing (Google Play)</h2>
         <p class="hint-text" style="line-height:1.5;">
@@ -79,8 +93,8 @@
             </label>
           </div>
           <label>
-            <span>Public Supabase Anon Key (set by site owner in deploy config or paste to test)</span>
-            <input id="betaAnonKey" type="password" placeholder="Optional unless testing enrollment locally" />
+            <span>Public Supabase Anon Key (optional for local test)</span>
+            <input id="betaAnonKey" type="password" placeholder="Set in deploy or paste to test enrollment" />
           </label>
           <button type="submit" class="pill-btn primary full">Request Closed Beta Access</button>
         </form>
@@ -131,7 +145,7 @@
       const status = document.getElementById('betaStatus');
 
       if (!anonKey) {
-        status.textContent = 'Recorded locally. Site owner: configure your public Supabase anon key in docs/index.html before publishing.';
+        status.textContent = 'Recorded locally. Site owner: configure your public Supabase anon key before publishing.';
         return;
       }
 

@@ -9,3 +9,5 @@ app_horizon/ios/Flutter/App.framework
 app_horizon/android/.gradle/
 app_horizon/android/local.properties
 *.iml
+*.sb-*
+

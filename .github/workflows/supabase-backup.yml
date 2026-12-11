@@ -1,0 +1,45 @@
+name: Supabase Backup & Keep-Alive
+
+on:
+  schedule:
+    # Weekly automated backup every Sunday at 03:00 UTC + keep-alive ping
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+jobs:
+  backup-and-ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Keep-alive ping to prevent Supabase free-tier pause
+        env:
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_ANON_KEY" ]; then
+            curl -sf "https://wyuyhcuucslruazybahj.supabase.co/rest/v1/profiles?select=id&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" \
+              -H "Authorization: Bearer $SUPABASE_ANON_KEY" >/dev/null || true
+          fi
+
+      - name: Dump Postgres schema & data (requires SUPABASE_DB_URL secret)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "SUPABASE_DB_URL secret not set yet; skipping pg_dump."
+            exit 0
+          fi
+          sudo apt-get update && sudo apt-get install -y postgresql-client
+          mkdir -p backups
+          pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges | gzip > "backups/horizon-$(date +%Y%m%d-%H%M).sql.gz"
+
+      - name: Upload encrypted/compressed SQL backup artifact (90-day retention)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horizon-supabase-backup
+          path: backups/*.sql.gz
+          if-no-files-found: ignore
+          retention-days: 90
