@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon · Breathwork Calibrated to Your Lungs (Android Closed Beta)</title>
+  <meta name="description" content="Horizon pairs slow-exhale lung calibration with 5-minute guided breathwork, offline-first tracking, and home screen widgets. Join the Android Closed Beta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="portal-backdrop" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="monogram">h</span>
+        <div>
+          <div class="wordmark">horizon</div>
+          <div class="subtitle">Breathwork Calibrated to Your Lungs · Built by Jahnvi Aghera</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="pill-btn" type="button">Light Portal</button>
+        <a href="./admin.html" class="pill-btn primary" style="text-decoration:none;">Admin Console</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="glass-card">
+      <span class="status-pill ok">Android Closed Testing Open · 14-Day Early Access Cohort</span>
+      <h1 style="font-size:clamp(28px,5vw,44px);margin:14px 0 10px;letter-spacing:-0.03em;line-height:1.12;">
+        Stress less. Sleep deeper.<br />Train your exhale in 5 minutes a day.
+      </h1>
+      <p class="hint-text" style="font-size:15px;max-width:680px;line-height:1.55;">
+        Horizon measures your controlled exhale baseline to compute a personal Lung Health Score, adapts daily Coherent, Box, and 4-7-8 breathing sessions, and works seamlessly with or without internet.
+      </p>
+      <div class="metrics-grid" style="margin-top:20px;">
+        <article class="metric-card">
+          <div class="metric-label">CALIBRATION</div>
+          <div class="metric-value cyan" style="font-size:22px;">Exhale Baseline</div>
+          <p class="hint-text">No hardware required—timed slow-exhale hold sets your 0–100 score.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">OFFLINE-FIRST</div>
+          <div class="metric-value amber" style="font-size:22px;">Local Sync Queue</div>
+          <p class="hint-text">Practice anywhere; sessions sync to Supabase Postgres automatically.</p>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">OPTIONAL WATCH</div>
+          <div class="metric-value pink" style="font-size:22px;">Health Connect</div>
+          <p class="hint-text">Pair Wear OS, Samsung, Garmin, or Apple Watch metrics when available.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Android Closed Testing Enrollment (12 Testers / 14 Days Play Store Requirement) -->
+    <section class="split-grid">
+      <article class="glass-card">
+        <h2>Join Android Closed Testing (Google Play)</h2>
+        <p class="hint-text" style="line-height:1.5;">
+          Horizon is launching first on Android via Google Play Closed Testing. Enter the Gmail address signed into your Google Play Store app to receive the tester opt-in link.
+        </p>
+        <form id="betaForm" class="stack-form" style="margin-top:14px;">
+          <label>
+            <span>Google Play Gmail Address</span>
+            <input id="betaEmail" type="email" placeholder="yourname@gmail.com" required />
+          </label>
+          <div class="two-col">
+            <label>
+              <span>Phone Model (optional)</span>
+              <input id="betaDevice" type="text" placeholder="Pixel 8 / Galaxy S24" />
+            </label>
+            <label>
+              <span>Android Version (optional)</span>
+              <input id="betaAndroid" type="text" placeholder="Android 14 / 15" />
+            </label>
+          </div>
+          <label>
+            <span>Public Supabase Anon Key (set by site owner in deploy config or paste to test)</span>
+            <input id="betaAnonKey" type="password" placeholder="Optional unless testing enrollment locally" />
+          </label>
+          <button type="submit" class="pill-btn primary full">Request Closed Beta Access</button>
+        </form>
+        <p id="betaStatus" class="hint-text"></p>
+      </article>
+
+      <article class="glass-card">
+        <h2>How Tester Enrollment Works</h2>
+        <div class="notif-list">
+          <div class="notif-item">
+            <strong>1. Submit Your Play Store Gmail</strong>
+            <div class="hint-text">Saved securely into <code>public.closed_beta_testers</code> for Google Play Console track invite.</div>
+          </div>
+          <div class="notif-item">
+            <strong>2. Opt In &amp; Install from Play Store</strong>
+            <div class="hint-text">Accept the Play Store Closed Testing opt-in link and download Horizon on Android.</div>
+          </div>
+          <div class="notif-item">
+            <strong>3. Keep Installed for 14 Days</strong>
+            <div class="hint-text">Practice 5 minutes daily, add the Android Home Screen Breath Score widget, and share feedback.</div>
+          </div>
+        </div>
+        <p class="hint-text" style="margin-top:14px;">
+          Legal: <a href="./privacy.html" style="color:var(--cyan);">Privacy Policy</a> · <a href="./terms.html" style="color:var(--cyan);">Terms &amp; Conditions</a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const applyTheme = (t) => {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('horizon_portal_theme', t);
+      themeToggle.textContent = t === 'dark' ? 'Light Portal' : 'Dark Portal';
+    };
+    themeToggle.addEventListener('click', () => {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+    applyTheme(localStorage.getItem('horizon_portal_theme') || 'dark');
+
+    document.getElementById('betaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('betaEmail').value.trim();
+      const device = document.getElementById('betaDevice').value.trim();
+      const androidVer = document.getElementById('betaAndroid').value.trim();
+      const anonKey = document.getElementById('betaAnonKey').value.trim() || localStorage.getItem('horizon_admin_supabase_key') || '';
+      const status = document.getElementById('betaStatus');
+
+      if (!anonKey) {
+        status.textContent = 'Recorded locally. Site owner: configure your public Supabase anon key in docs/index.html before publishing.';
+        return;
+      }
+
+      const sb = window.supabase.createClient('https://wyuyhcuucslruazybahj.supabase.co', anonKey);
+      const { error } = await sb.from('closed_beta_testers').insert({
+        email,
+        device_model: device || null,
+        android_version: androidVer || null,
+        source: 'github_pages',
+      });
+      status.textContent = error
+        ? `Could not enroll: ${error.message}`
+        : `Enrolled ${email} for the Android Closed Beta!`;
+      if (!error) e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.DS_Store
+app_horizon/build/
+app_horizon/.dart_tool/
+app_horizon/.flutter-plugins-dependencies
+app_horizon/ios/Pods/
+app_horizon/ios/.symlinks/
+app_horizon/ios/Flutter/Flutter.framework
+app_horizon/ios/Flutter/App.framework
+app_horizon/android/.gradle/
+app_horizon/android/local.properties
+*.iml

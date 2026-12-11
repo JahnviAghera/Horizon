@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · Horizon Breathwork</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="portal-backdrop" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="monogram">h</span>
+        <div>
+          <div class="wordmark">horizon</div>
+          <div class="subtitle">Privacy Policy (Version 1.0)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="pill-btn" style="text-decoration:none;">Home</a>
+        <a href="./terms.html" class="pill-btn" style="text-decoration:none;">Terms</a>
+      </div>
+    </header>
+
+    <article class="glass-card" style="line-height:1.65;">
+      <h1>Privacy Policy</h1>
+      <p class="hint-text">Effective Date: 2026 · Developer: Jahnvi Aghera (`AGHERA JAHNVI`)</p>
+
+      <h2>1. Data We Collect</h2>
+      <p>Horizon collects only the data you choose to provide: account email (when signing up), selected breathwork goals, controlled exhale calibration durations (<code>lung_tests</code>), breathing session durations &amp; pre/post self-reported stress ratings (<code>breathing_sessions</code>), reminder schedules, customization settings, and optional wearable readings (heart rate, HRV, respiratory rate, SpO₂) when you explicitly grant HealthKit / Health Connect access.</p>
+
+      <h2>2. Optional Research Data Contribution</h2>
+      <p>Research participation is strictly opt-in (unchecked by default). When opted in, pseudonymous session metrics and salted participant hashes are exposed to the anonymized research view—never your name, email address, or account credentials. You can withdraw research consent at any time in <strong>Settings → Privacy &amp; Research Consent</strong>.</p>
+
+      <h2>3. Security &amp; Data Isolation</h2>
+      <p>Cloud records are stored in Supabase Postgres with Row Level Security (RLS) restricting access strictly to your authenticated user ID (<code>auth.uid()</code>). We never sell your personal or health data to third parties or advertisers.</p>
+
+      <h2>4. Account &amp; Data Deletion (Google Play Data Safety)</h2>
+      <p>You can permanently delete your account and all cloud/local data directly inside the app via <strong>Settings → Delete Account</strong>, which executes <code>delete_my_account_data()</code> immediately and clears on-device preferences.</p>
+
+      <h2>5. Contact</h2>
+      <p>Questions or deletion requests: <strong>support@horizonbreath.app</strong></p>
+    </article>
+  </main>
+</body>
+</html>

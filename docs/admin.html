@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon · Insights & Custom Notifications Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="portal-backdrop" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="monogram">h</span>
+        <div>
+          <div class="wordmark">horizon</div>
+          <div class="subtitle">Supabase Insights &amp; Notifications Console</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="pill-btn" type="button" title="Toggle Light / Dark Portal">
+          Light Portal
+        </button>
+        <button id="refreshBtn" class="pill-btn primary" type="button">Refresh Data</button>
+      </div>
+    </header>
+
+    <!-- Supabase Connection & Admin Auth -->
+    <section class="glass-card" id="authCard">
+      <div class="card-head">
+        <h2>Connect Supabase Project (<code>wyuyhcuucslruazybahj</code>)</h2>
+        <span id="connectionBadge" class="status-pill">Not Connected</span>
+      </div>
+      <form id="connectForm" class="grid-form">
+        <label>
+          <span>Supabase URL</span>
+          <input id="supabaseUrl" type="url" value="https://wyuyhcuucslruazybahj.supabase.co" required />
+        </label>
+        <label>
+          <span>Supabase Anon / Publishable Key</span>
+          <input id="supabaseKey" type="password" placeholder="Paste anon key from Supabase Settings → API" required />
+        </label>
+        <label>
+          <span>Admin Email (requires <code>app_metadata.role = "admin"</code>)</span>
+          <input id="adminEmail" type="email" placeholder="admin@horizonbreath.app" />
+        </label>
+        <label>
+          <span>Admin Password</span>
+          <input id="adminPassword" type="password" placeholder="••••••••" />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="pill-btn primary">Connect &amp; Sign In</button>
+          <button id="signOutBtn" type="button" class="pill-btn">Sign Out</button>
+        </div>
+      </form>
+      <p id="authStatus" class="hint-text">Keys stay strictly in browser <code>localStorage</code> and are never hardcoded into source control.</p>
+    </section>
+
+    <!-- Live Aggregate Research & User Insights -->
+    <section class="metrics-grid" aria-label="User and Research Insights">
+      <article class="metric-card">
+        <div class="metric-label">TOTAL USERS</div>
+        <div class="metric-value" id="mTotalUsers">--</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">RESEARCH OPT-IN COHORT</div>
+        <div class="metric-value cyan" id="mResearchUsers">--</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">COMPLETED SESSIONS</div>
+        <div class="metric-value" id="mTotalSessions">--</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">ADHERENCE RATE</div>
+        <div class="metric-value amber" id="mAdherence">--%</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">AVG EXHALE DURATION</div>
+        <div class="metric-value cyan" id="mAvgExhale">--s</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">AVG STRESS DROP (1–5)</div>
+        <div class="metric-value pink" id="mStressDrop">--</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">WEARABLE BIOMETRIC SAMPLES</div>
+        <div class="metric-value" id="mWearableCount">--</div>
+      </article>
+    </section>
+
+    <!-- Custom Notification Composer -->
+    <section class="split-grid">
+      <article class="glass-card">
+        <h2>Send Custom Notification from Database</h2>
+        <p class="hint-text">Writes into <code>public.custom_notifications</code> via the <code>send-custom-notification</code> Edge Function.</p>
+        <form id="notifyForm" class="stack-form">
+          <label>
+            <span>Notification Title</span>
+            <input id="notifTitle" type="text" placeholder="Evening calm check-in" required />
+          </label>
+          <label>
+            <span>Message Body</span>
+            <textarea id="notifBody" rows="3" placeholder="Take 4 minutes with 4-7-8 breathing before sleep." required></textarea>
+          </label>
+          <div class="two-col">
+            <label>
+              <span>Channel</span>
+              <select id="notifChannel">
+                <option value="in_app">In-App Banner</option>
+                <option value="push">Mobile Push Queue</option>
+                <option value="email">HTML Email</option>
+                <option value="all">All Channels</option>
+              </select>
+            </label>
+            <label>
+              <span>Audience Segment</span>
+              <select id="notifSegment">
+                <option value="all">All Active Users</option>
+                <option value="opted_in_research">Research Study Opt-In</option>
+                <option value="streak_active">Active Streak Holders</option>
+                <option value="inactive_3d">Re-Engage (3+ Days Quiet)</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Optional Target User UUID (leave blank for segment broadcast)</span>
+            <input id="notifUserId" type="text" placeholder="e.g. 550e8400-e29b-41d4-a716-446655440000" />
+          </label>
+          <button type="submit" class="pill-btn primary full">Dispatch Custom Notification</button>
+        </form>
+        <p id="notifResult" class="hint-text"></p>
+      </article>
+
+      <article class="glass-card">
+        <h2>Recent Dispatched Notifications</h2>
+        <div id="notificationsList" class="notif-list">
+          <p class="hint-text">Connect your Supabase admin account to view dispatch history.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
